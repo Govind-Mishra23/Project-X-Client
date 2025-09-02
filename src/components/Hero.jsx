@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import logo from "../assets/logo.png";
 import { assets } from "../assets/assets";
 import { useContext } from "react";
 import { AppContext } from "../context/AppContext";
@@ -12,14 +11,19 @@ const Hero = () => {
     { name: "Wallmart", logo: assets.walmart_logo },
   ];
 
-  const {setSearchFilter, isSetSearched} = useContext(AppContext);
+  const { setSearchFilter, isSetSearched } = useContext(AppContext);
 
-  const titleRef = useRef(null); 
+  const titleRef = useRef(null);
   const locationRef = useRef(null);
 
   const onSearch = (e) => {
     e.preventDefault();
-    console.log("title:", titleRef.current.value, "location:", locationRef.current.value);
+    console.log(
+      "title:",
+      titleRef.current.value,
+      "location:",
+      locationRef.current.value
+    );
     setSearchFilter({
       title: titleRef.current.value,
       location: locationRef.current.value,
@@ -128,7 +132,7 @@ const Hero = () => {
             <button
               type="submit"
               className="h-10 px-6 bg-cyan-600 text-white font-bold uppercase tracking-widest rounded-md border-2 border-cyan-600 hover:bg-white hover:text-cyan-600 transition-all duration-200 shadow-md"
-                onClick={onSearch}
+              onClick={onSearch}
             >
               Search
             </button>
